@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ApexWealth Pro</title>
+<meta name="theme-color" content="#070709"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#070709;--card:#101014;--in:#18181F;--a:#D4AF37;--a2:#F3E5AB;--tx:#FAF9F6;--ok:#10B981;--ln:rgba(212,175,55,.25)}
+[data-t=sapphire]{--bg:#060B19;--card:#0D162C;--in:#14203D;--a:#38BDF8;--a2:#E2E8F0;--ln:rgba(226,232,240,.2)}
+[data-t=emerald]{--bg:#041311;--card:#09221E;--in:#0F2F29;--a:#D4AF37;--a2:#34D399;--ok:#34D399;--ln:rgba(52,211,153,.22)}
+[data-t=ivory]{--bg:#F7F5F0;--card:#FFF;--in:#EFEBE2;--a:#9A7B2C;--a2:#6F571C;--tx:#121212;--ok:#047857;--ln:rgba(154,123,44,.3)}
+html{font-size:100%}@supports(-webkit-touch-callout:none){html{font:-apple-system-body}}
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:var(--bg);color:var(--tx);line-height:1.4;overflow-x:hidden;padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--ln);padding:calc(.6rem + env(safe-area-inset-top)) 1rem .6rem}
+#firm{color:var(--a);font-weight:bold}.k{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+b.big{display:block;font-size:clamp(1.3rem,7vw,2rem);color:var(--a2);overflow-wrap:anywhere}small{opacity:.72}
+main{max-width:40rem;margin:auto;padding:.75rem}section{display:none}section.on{display:block}
+.c{background:linear-gradient(160deg,var(--card),var(--card) 60%,var(--in));border:1px solid var(--ln);border-radius:1rem;padding:1rem;margin-bottom:.75rem;box-shadow:0 .5rem 1.5rem #0004;overflow-wrap:anywhere}
+label{display:block;margin:.6rem 0 .2rem;font-size:.9rem}
+input,select,button{width:100%;min-height:48px;font-size:1rem;border-radius:.7rem;border:1px solid var(--ln);background:var(--in);color:var(--tx);padding:.5rem .7rem}
+input[type=range]{padding:0;accent-color:var(--a)}button{cursor:pointer}button.p{background:var(--a);color:var(--bg);font-weight:bold;border:0}
+.r{display:flex;gap:.5rem;margin-top:.5rem}.r>*{flex:1;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:.8rem}td,th{text-align:right;padding:.4rem .2rem;border-bottom:1px solid var(--ln)}.sc{overflow-x:auto}
+canvas{width:100%;height:15rem;touch-action:pan-y}
+dl{display:grid;grid-template-columns:1fr auto;gap:.4rem;margin:0}dd{margin:0;text-align:right;color:var(--a2);font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--ln);padding:.3rem .3rem calc(.3rem + env(safe-area-inset-bottom))}
+nav button{border:0;background:none;font-size:clamp(.65rem,3vw,.85rem);padding:0;border-radius:2rem}nav button.on{background:var(--a);color:var(--bg);font-weight:bold}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--a);border-radius:1rem;width:min(92vw,26rem)}#list{max-height:50vh;overflow:auto}#list button{margin-top:.3rem;text-align:left}
+</style></head><body>
+<header><div class="r" style="margin:0;align-items:center"><span id="firm"></span><button id="curB" style="flex:0 0 6rem"></button></div>
+<div class="k"><div><small id="kl1"></small><b class="big" id="k1"></b></div><div><small id="kl2"></small><b class="big" id="k2" style="color:var(--ok)"></b></div></div></header>
+<main>
+<section id="plan" class="on">
+<div class="c"><label>Solve for</label><select id="mode"><option value="time">Time to reach my goal</option><option value="save">Monthly savings needed by a date</option></select>
+<div id="f"></div><div class="r" id="chips"><button data-v="10000">+10K</button><button data-v="100000">+100K</button><button data-v="1000000">+1M</button><button data-v="0">Reset</button></div></div>
+<div class="c"><canvas id="cv"></canvas><div id="tip" aria-live="polite"></div><small>Gold: nominal. Green: after inflation. Grey: contributed. Dashed: target. Drag to inspect.</small></div>
+<div class="c sc"><table id="tb"></table></div></section>
+<section id="compare"><div class="c"><label>Return gap between scenarios (%)</label><input id="gap" type="number" inputmode="decimal" value="3"></div><div class="c sc"><table id="cmp"></table></div></section>
+<section id="property"><div class="c" id="pf"></div><div class="c"><dl id="po"></dl></div></section>
+<section id="clients"><div class="c"><label>Client name</label><input id="cn"><div class="r"><button class="p" id="save">Save plan</button></div></div><div id="cl"></div></section>
+<section id="more"><div class="c"><label>Theme</label><select id="theme"><option value="gold">Obsidian and 24K Gold</option><option value="sapphire">Platinum and Sapphire</option><option value="emerald">Emerald Private Bank</option><option value="ivory">Ivory Private Office</option></select>
+<label>Advisory firm name</label><input id="fn"><label>Advisor contact</label><input id="fc"></div>
+<div class="c"><button class="p" id="share">Share summary</button><div class="r"><button id="csv">Export CSV report</button></div><small>Projections are estimates, not guaranteed returns. <a href="https://www.exchangerate-api.com" style="color:var(--a)">Rates By Exchange Rate API</a></small></div></section>
+</main><nav id="nav"></nav>
+<dialog id="dlg"><input id="q" placeholder="Search currency"><div id="list"></div><div class="r"><button id="x">Close</button></div></dialog>
+<script src="app.js"></script></body></html>
